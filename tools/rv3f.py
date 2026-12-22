@@ -1,4 +1,4 @@
-"""rv3f.py STACK.npy MASK.npy OUTPREFIX : public Reader V3 (domenicor046/reader-v3 @39f626e5, sha ea405417), frozen, villa infer (ScrollPrize/villa @6e4076b1),
+"""rv3f.py STACK.npy MASK.npy OUTPREFIX : public Reader V3 (domenicor046/reader-v3 @39f626e5, sha ea405417), frozen, villa infer (ScrollPrize/villa @354acffb),
 hann blend, overlap 0.5, optional --tta-mirror (env RV3_TTA=1), on a 17-plane stack (plane 8 = the chosen centre). F = inward order, R = reversed.
 Writes OUTPREFIX_F.png / _R.png (uint8, 0 outside mask). Temp files in /dev/shm."""
 import sys, os, shutil, functools, numpy as np, zarr, tifffile

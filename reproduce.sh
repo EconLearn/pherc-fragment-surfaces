@@ -11,11 +11,11 @@ apt-get update -qq && apt-get install -y -qq python3-venv python3-dev build-esse
   libdeflate-dev libbz2-dev libboost-dev libsqlite3-dev libopencv-dev libopencv-contrib-dev
 [ -d $H/concurrentqueue ] || git clone -q --depth 1 --branch v1.0.4 https://github.com/cameron314/concurrentqueue.git $H/concurrentqueue
 (cd $H/concurrentqueue && cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr/local && cmake --install build)
-# 2) Python env, villa @6e4076b1 (Reader V3 inference + vc_reader), volcomp decoder (SuperOptimizer/volume-compressor @81f65196, MIT)
+# 2) Python env, villa @354acffb (Reader V3 inference + vc_reader), volcomp decoder (SuperOptimizer/volume-compressor @81f65196, MIT)
 [ -x $H/venv/bin/python ] || python3 -m venv $H/venv
 $H/venv/bin/pip install -q torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
 $H/venv/bin/pip install -q "numpy>=2" scipy "zarr>=3" numcodecs tifffile pillow pyyaml einops timm huggingface_hub cachetools pynrrd
-[ -d $H/villa ] || { git clone -q https://github.com/ScrollPrize/villa.git $H/villa && git -C $H/villa checkout -q 6e4076b1ad1258564ba8ffc658e43b81f7ecacf9; }
+[ -d $H/villa ] || { git clone -q https://github.com/ScrollPrize/villa.git $H/villa && git -C $H/villa checkout -q 354acffbf9909b7bbfb4e191e6cefac7c23a12ac; }
 CMAKE_ARGS=-DCMAKE_CUDA_ARCHITECTURES=89 $H/venv/bin/pip install $H/villa/vc_reader      # 89 = L4/Ada; use your GPU's arch
 [ -d $H/volcomp ] || { git clone -q https://github.com/SuperOptimizer/volume-compressor.git $H/volcomp && git -C $H/volcomp checkout -q 81f651964a93c059561775adb4178ba8a2a48248; }
 sed 's#../volcomp.h#volcomp.h#' $H/volcomp/python/volcomp_shim.c > $T/volcomp_shim.c && cp $H/volcomp/volcomp.h $T/ && gcc -O3 -mavx2 -mfma -shared -fPIC -o $T/libvolcomp.so $T/volcomp_shim.c -lm
